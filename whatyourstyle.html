@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>엄마 × 아빠 조합표</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: #fafaf8; min-height: 100vh; padding: 28px 0 40px; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 0 16px; }
+  .title-area { text-align: center; margin-bottom: 22px; }
+  .subtitle { font-size: 11px; color: #aaa; letter-spacing: 2px; margin-bottom: 4px; }
+  .title { font-size: 21px; font-weight: 700; color: #1a1a1a; }
+  .hint-text { font-size: 12px; color: #999; margin-top: 6px; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
+  .table-inner { min-width: 394px; }
+  .col-headers { display: flex; padding-left: 58px; background: #f0f0ee; border-radius: 14px 14px 0 0; }
+  .col-header { width: 82px; flex-shrink: 0; padding: 10px 4px; text-align: center; }
+  .label-sub { font-size: 10px; color: #aaa; margin-bottom: 1px; }
+  .label-main { font-size: 14px; font-weight: 700; }
+  .label-emoji { font-size: 12px; margin-top: 1px; }
+  .row { display: flex; align-items: stretch; border-top: 1px solid #eeeeed; }
+  .row:nth-child(odd) { background: #fff; }
+  .row:nth-child(even) { background: #fafaf8; }
+  .row-header { width: 58px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border-right: 1px solid #eeeeed; }
+  .cell { width: 82px; flex-shrink: 0; padding: 4px; border-left: 1px solid #eeeeed; }
+  .cell-btn { width: 100%; min-height: 76px; height: 100%; background: #fff; border: 1.5px solid #e8e8e6; border-radius: 10px; cursor: pointer; padding: 6px 4px; text-align: center; transition: all 0.18s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+  .cell-btn:hover { transform: scale(1.03); }
+  .cell-keyword { font-size: 10px; font-weight: 700; color: #333; line-height: 1.35; }
+  .cell-tag { font-size: 9px; border-radius: 5px; padding: 2px 5px; font-weight: 600; white-space: nowrap; }
+  .table-bottom { height: 8px; background: #fafaf8; border-radius: 0 0 14px 14px; }
+  .detail-card { margin-top: 16px; background: #fff; border-radius: 14px; padding: 18px 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); display: none; }
+  .detail-badges { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .badge { border-radius: 7px; padding: 3px 10px; font-size: 12px; font-weight: 700; color: #fff; }
+  .badge-x { color: #ccc; font-size: 16px; }
+  .badge-result { margin-left: auto; font-size: 11px; border-radius: 6px; padding: 3px 9px; font-weight: 600; }
+  .detail-keyword { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 8px; }
+  .detail-desc { font-size: 13px; color: #555; line-height: 1.8; }
+  .footer { text-align: center; margin-top: 20px; font-size: 10px; color: #ccc; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="title-area">
+    <div class="subtitle">PARENTING COMBO CHART</div>
+    <div class="title">엄마 × 아빠 조합표</div>
+    <div class="hint-text">셀을 눌러 우리 집 조합을 확인하세요</div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-inner">
+      <div class="col-headers">
+        <div style="width:6px"></div>
+        <div class="col-header"><div class="label-sub">아빠</div><div class="label-main" style="color:#e05a6b">불계</div><div class="label-emoji">😬📋</div></div>
+        <div class="col-header"><div class="label-sub">아빠</div><div class="label-main" style="color:#e07a3a">불즉</div><div class="label-emoji">😬🎲</div></div>
+        <div class="col-header"><div class="label-sub">아빠</div><div class="label-main" style="color:#3a7ae0">안계</div><div class="label-emoji">😌📋</div></div>
+        <div class="col-header"><div class="label-sub">아빠</div><div class="label-main" style="color:#3aac6e">안즉</div><div class="label-emoji">😌🎲</div></div>
+      </div>
+
+      <div class="row">
+        <div class="row-header"><div class="label-sub">엄마</div><div class="label-main" style="color:#e05a6b">불계</div><div class="label-emoji">😬📋</div></div>
+        <div class="cell"><button class="cell-btn" onclick="show('불계','불계')" id="불계-불계"><span class="cell-keyword">불안의 메아리</span><span class="cell-tag" style="background:#fee2e2;color:#b91c1c">⚠️ 최악</span></button></div>
+        <div class="cell"><button class="cell-btn" onclick="show('불계','불즉')" id="불계-불즉"><span class="cell-keyword">계획 vs 충동</span><span class="cell-tag" style="background:#fef3c7;color:#92400e">😬 긴장</span></button></div>
+        <div class="cell"><button class="cell-btn" onclick="show('불계','안계')" id="불계-안계"><span class="cell-keyword">불안을 잡아주는 계획</span><span class="cell-tag" style="background:#dbeafe;color:#1d4ed8">👍 호흡</span></button></div>
+        <div class="cell"><button class="cell-btn" onclick="show('불계','안즉')" id="불계-안즉"><span class="cell-keyword">최고의 균형</span><span class="cell-tag" style="background:#d1fae5;color:#065f46">✨ 베스트</span></button></div>
+      </div>
+
+      <div class="row">
+        <div class="row-header"><div class="label-sub">엄마</div><div class="label-main" style="color:#e07a3a">불즉</div><div class="label-emoji">😬🎲</div></div>
+        <div class="cell"><button class="cell-btn" onclick="show('불즉','불계')" id="불즉-불계"><span class="cell-keyword">불안 + 즉흥의 충돌</span><span class="cell-tag" style="background:#fef3c7;color:#92400e">😬 긴장</span></button></div>
+        <div class="cell"><button class="cell-btn" onclick="show('불즉','불즉')" id="불즉-불즉"><span class="cell-keyword">혼돈 그 자체</span><span class="cell-tag" style="background:#fee2e2;color:#b91c1c">⚠️ 최악</span></button></div>
+        <div class="cell"><button class="cell-btn" onclick="show('불즉','안계')" id="불즉-안계"><span class="cell-keyword">즉흥에 닻이 생김</span><span class="cell-tag" style="background:#f3f4f6;color:#374151">🤔 보통</span></button></div>
+        <div class="cell"><button class="cell-btn" onclick="show('불즉','안즉')" id="불즉-안즉"><span class="cell-keyword">자유로운 안정감</span><span class="cell-tag" style="background:#dbeafe;color:#1d4ed8">👍 호흡</span></button></div>
+      </div>
+
+      <div class="row">
+        <div class="row-header"><div class="label-sub">엄마</div><div class="label-main" style="color:#3a7ae0">안계</div><div class="label-emoji">😌📋</div></div>
+        <div class="cell"><button class="cell-btn" onclick="show('안계','불계')" id="안계-불계"><span class="cell-keyword">든든한 계획 듀오</span><span class="cell-tag" style="background:#dbeafe;color:#1d4ed8">👍 호흡</span></button></div>
+        <div class="cell"><button class="cell-btn" onclick="show('안계','불즉')" id="안계-불즉"><span class="cell-keyword">안정이 즉흥을 감쌈</span><span class="cell-tag" style="background:#f3f4f6;color:#374151">🤔 보통</span></button></div>
+        <div class="cell"><button class="cell-btn" onclick="show('안계','안계')" id="안계-안계"><span class="cell-keyword">완벽 계획 가족</span><span class="cell-tag" style="background:#d1fae5;color:#065f46">✨ 베스트</span></button></div>
+        <div class="cell"><button class="cell-btn" onclick="show('안계','안즉')" id="안계-안즉"><span class="cell-keyword">계획 + 여유의 황금비</span><span class="cell-tag" style="background:#dbeafe;color:#1d4ed8">👍 호흡</span></button></div>
+      </div>
+
+      <div class="row">
+        <div class="row-header"><div class="label-sub">엄마</div><div class="label-main" style="color:#3aac6e">안즉</div><div class="label-emoji">😌🎲</div></div>
+        <div class="cell"><button class="cell-btn" onclick="show('안즉','불계')" id="안즉-불계"><span class="cell-keyword">엄마가 아빠를 녹임</span><span class="cell-tag" style="background:#d1fae5;color:#065f46">✨ 베스트</span></button></div>
+        <div class="cell"><button class="cell-btn" onclick="show('안즉','불즉')" id="안즉-불즉"><span class="cell-keyword">유쾌한 자유</span><span class="cell-tag" style="background:#dbeafe;color:#1d4ed8">👍 호흡</span></button></div>
+        <div class="cell"><button class="cell-btn" onclick="show('안즉','안계')" id="안즉-안계"><span class="cell-keyword">이상적인 보완</span><span class="cell-tag" style="background:#dbeafe;color:#1d4ed8">👍 호흡</span></button></div>
+        <div class="cell"><button class="cell-btn" onclick="show('안즉','안즉')" id="안즉-안즉"><span class="cell-keyword">자유롭지만 느슨함</span><span class="cell-tag" style="background:#f3f4f6;color:#374151">🤔 보통</span></button></div>
+      </div>
+
+      <div class="table-bottom"></div>
+    </div>
+  </div>
+
+  <div class="detail-card" id="detail">
+    <div class="detail-badges">
+      <span class="badge" id="d-mom"></span>
+      <span class="badge-x">×</span>
+      <span class="badge" id="d-dad"></span>
+      <span class="badge-result" id="d-tag"></span>
+    </div>
+    <div class="detail-keyword" id="d-keyword"></div>
+    <div class="detail-desc" id="d-desc"></div>
+  </div>
+
+  <div class="footer">불안형(불) / 안정형(안) × 계획형(계) / 즉흥형(즉)</div>
+</div>
+
+<script>
+const colors = { 불계:"#e05a6b", 불즉:"#e07a3a", 안계:"#3a7ae0", 안즉:"#3aac6e" };
+const tagColors = {
+  "⚠️ 최악": { bg:"#fee2e2", text:"#b91c1c" },
+  "😬 긴장": { bg:"#fef3c7", text:"#92400e" },
+  "🤔 보통": { bg:"#f3f4f6", text:"#374151" },
+  "👍 호흡": { bg:"#dbeafe", text:"#1d4ed8" },
+  "✨ 베스트": { bg:"#d1fae5", text:"#065f46" },
+};
+const data = {
+  "불계-불계": { keyword:"불안의 메아리", desc:"서로 걱정만 주고받는 콤비. '혹시 우리 잘못하는 거 아니야?' 무한루프", tag:"⚠️ 최악" },
+  "불계-불즉": { keyword:"계획 vs 충동", desc:"엄마는 일정표 뽑고, 아빠는 '그냥 가자!' 결국 냉전", tag:"😬 긴장" },
+  "불계-안계": { keyword:"불안을 잡아주는 계획", desc:"엄마가 걱정할 때 아빠가 일정과 논리로 안심시켜줌. 잘 맞는 편", tag:"👍 호흡" },
+  "불계-안즉": { keyword:"최고의 균형", desc:"엄마의 치밀함 + 아빠의 여유. 서로 채워주는 이상적 조합", tag:"✨ 베스트" },
+  "불즉-불계": { keyword:"불안 + 즉흥의 충돌", desc:"아빠는 계획 세우는데 엄마는 '그냥 느낌대로!' 서로 답답함", tag:"😬 긴장" },
+  "불즉-불즉": { keyword:"혼돈 그 자체", desc:"아무도 계획 안 세우고 서로 불안만 증폭. 아이는 어리둥절", tag:"⚠️ 최악" },
+  "불즉-안계": { keyword:"즉흥에 닻이 생김", desc:"아빠의 계획이 엄마의 즉흥을 보완. 가끔 충돌하지만 나쁘지 않음", tag:"🤔 보통" },
+  "불즉-안즉": { keyword:"자유로운 안정감", desc:"둘 다 즉흥이지만 아빠가 여유 있어서 분위기 좋음. 유쾌한 집", tag:"👍 호흡" },
+  "안계-불계": { keyword:"든든한 계획 듀오", desc:"둘 다 계획파. 엄마가 불안해도 아빠가 안정적으로 실행. 믿음직", tag:"👍 호흡" },
+  "안계-불즉": { keyword:"안정이 즉흥을 감쌈", desc:"엄마의 여유가 불안한 아빠의 충동을 감싸줌. 그럭저럭 굴러감", tag:"🤔 보통" },
+  "안계-안계": { keyword:"완벽 계획 가족", desc:"육아 계획 A to Z 완비. 다만 여유가 없어 가끔 숨막힐 수 있음", tag:"✨ 베스트" },
+  "안계-안즉": { keyword:"계획 + 여유의 황금비", desc:"엄마의 계획표 + 아빠의 즉흥 여행. 치밀하면서도 즐거운 집", tag:"👍 호흡" },
+  "안즉-불계": { keyword:"엄마가 아빠를 녹임", desc:"엄마의 여유로운 즉흥이 불안한 아빠의 계획 집착을 풀어줌", tag:"✨ 베스트" },
+  "안즉-불즉": { keyword:"유쾌한 자유", desc:"둘 다 즉흥이고 엄마는 안정적. 놀기 좋은 집. 계획은 좀 부족", tag:"👍 호흡" },
+  "안즉-안계": { keyword:"이상적인 보완", desc:"엄마 즉흥 + 아빠 계획. 여행 가면 아빠가 숙소 예약, 엄마가 분위기 업", tag:"👍 호흡" },
+  "안즉-안즉": { keyword:"자유롭지만 느슨함", desc:"둘 다 안정적이라 갈등은 없음. 근데 아무도 학원 등록 안 할 수도", tag:"🤔 보통" },
+};
+
+let current = null;
+function show(mom, dad) {
+  const key = `${mom}-${dad}`;
+  const card = document.getElementById('detail');
+  if (current === key) {
+    card.style.display = 'none';
+    document.getElementById(key).style.border = '1.5px solid #e8e8e6';
+    document.getElementById(key).style.background = '#fff';
+    current = null; return;
+  }
+  if (current) {
+    document.getElementById(current).style.border = '1.5px solid #e8e8e6';
+    document.getElementById(current).style.background = '#fff';
+  }
+  const d = data[key];
+  const tc = tagColors[d.tag];
+  document.getElementById('d-mom').textContent = '엄마 ' + mom;
+  document.getElementById('d-mom').style.background = colors[mom];
+  document.getElementById('d-dad').textContent = '아빠 ' + dad;
+  document.getElementById('d-dad').style.background = colors[dad];
+  document.getElementById('d-tag').textContent = d.tag;
+  document.getElementById('d-tag').style.background = tc.bg;
+  document.getElementById('d-tag').style.color = tc.text;
+  document.getElementById('d-keyword').textContent = d.keyword;
+  document.getElementById('d-desc').textContent = d.desc;
+  card.style.display = 'block';
+  card.style.borderColor = colors[mom] + '50';
+  const btn = document.getElementById(key);
+  btn.style.border = `2px solid ${colors[mom]}`;
+  btn.style.background = tc.bg;
+  current = key;
+}
+</script>
+</body>
+</html>
